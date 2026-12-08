@@ -97,7 +97,7 @@ if isempty(geo.omega1) || isempty(geo.omega2)
     if isempty(geo.N_lobes)
         error('specify geo.N_lobes or directly set geo.omega1 and geo.omega2');
     end
-    golden_ratio = (1+sqrt(5));
+    golden_ratio = (1+sqrt(5)) / 2;
     geo.omega1   = geo.N_lobes / 2;
     geo.N_odd    = 0.5 * mod(geo.N_lobes, 2);
     geo.omega2   = round(geo.omega1 / golden_ratio + geo.N_odd) - geo.N_odd;
