@@ -1,7 +1,8 @@
 
 function geo = SPI_minTimeRosette(geo, system, flag_plot)
 
-% Author: Maximilian Gram, University Hospital Wuerzburg, Wuerzburg, Germany; V1, 09.03.2026
+% Authors: Maximilian Gram, University Hospital Wuerzburg, Wuerzburg, Germany; V1, 09.03.2026
+%          Tom Griesler, University of Michigan, Ann Arbor, MI, USA; V1.1, Dec 08, 2026
 
 %   This function designs a 2D rosette k-space trajectory and computes a time-optimal
 %   parametrization subject to gradient and slew-rate constraints using Miki Lustig's
@@ -96,18 +97,18 @@ if isempty(geo.omega1) || isempty(geo.omega2)
     if isempty(geo.N_lobes)
         error('specify geo.N_lobes or directly set geo.omega1 and geo.omega2');
     end
-    if mod(geo.N_lobes, 2)==0
-        error('geo.N_lobes should be odd!');
-    end
-    golden_ratio = (1+sqrt(5))/2;
+    golden_ratio = (1+sqrt(5)) / 2;
     geo.omega1   = geo.N_lobes / 2;
-    geo.omega2   = round(geo.omega1 / golden_ratio + 0.5) - 0.5;
+    geo.N_odd    = 0.5 * mod(geo.N_lobes, 2);
+    geo.omega2   = round(geo.omega1 / golden_ratio + geo.N_odd) - geo.N_odd;
     geo.addon    = (geo.N_lobes+1) / geo.N_lobes;
 else
-    if ~isempty(geo.N_lobes)
+    if isempty(geo.N_lobes)
+        geo.N_lobes = geo.omega1 * 2;
+    else
         warning('geo.N_lobes is ignored if geo.omega1 and geo.omega2 are already specified');
     end
-    geo.addon = 1;
+    geo.addon = (geo.N_lobes+1) / geo.N_lobes;
 end
 
 % design kx + 1i*ky
